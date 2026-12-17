@@ -77,6 +77,47 @@ export const CTX_ASISTENCIA_PREVIA = [
 export const AGREEMENT_LABELS = { low: 'Totalmente en desacuerdo', high: 'Totalmente de acuerdo' }
 export const RATING_LABELS = { low: 'Muy mal', high: 'Muy bien' }
 
+// =====================================================================
+// Encuesta al profesorado (paper v2, sección 4.2). Mismo enlace: la página
+// muestra esta a las cuentas con rol 'admin'. Validación en la base de datos
+// (survey_validate_teacher_answers). Claves estables.
+// =====================================================================
+
+export const TEACHER_SURVEY_KEY = 'profesores_2026_27_s1'
+
+// SUS aplicado al panel de profesor: mismos ítems validados (hablan de "la herramienta"),
+// la instrucción aclara que la herramienta es el panel de profesor.
+export const TEACHER_SUS_INTRO =
+  'Piensa en el panel de profesor de Electrones (abrir sesiones con QR, dar electrones, consultar estadísticas) e indica tu grado de acuerdo con cada frase.'
+
+export const TEACHER_MINUTOS_CLASE = [
+  { value: 'menos_1', label: 'Menos de 1 minuto' },
+  { value: '1_2', label: '1–2 minutos' },
+  { value: '3_5', label: '3–5 minutos' },
+  { value: '6_10', label: '6–10 minutos' },
+  { value: 'mas_10', label: 'Más de 10 minutos' },
+]
+
+export const TEACHER_MINUTOS_SEMANA = [
+  { value: '0', label: 'Nada' },
+  { value: 'menos_15', label: 'Menos de 15 minutos' },
+  { value: '15_30', label: '15–30 minutos' },
+  { value: '30_60', label: '30–60 minutos' },
+  { value: 'mas_60', label: 'Más de 1 hora' },
+]
+
+export const TEACHER_INCIDENCIAS = [
+  { value: 'ninguna', label: 'Ninguna' },
+  { value: 'alguna', label: 'Alguna puntual' },
+  { value: 'frecuentes', label: 'Frecuentes' },
+]
+
+export const TEACHER_VOLVERIA = [
+  { value: 'si', label: 'Sí, tal como está' },
+  { value: 'con_cambios', label: 'Sí, con cambios' },
+  { value: 'no', label: 'No' },
+]
+
 // Cookie con la ruta a la que volver tras el login de Google
 export const POST_LOGIN_COOKIE = 'post_login_redirect'
 

@@ -1,11 +1,12 @@
 // Ruta: app/encuesta/[token]/page.tsx
-// Encuesta de fin de curso. Ruta oculta: no se enlaza desde ningún sitio de la app.
+// Encuesta de fin de curso (alumnos o profesorado, según el rol). Ruta oculta: no se enlaza desde ningún sitio de la app.
 // Solo se llega con el enlace directo /encuesta/<SURVEY_TOKEN>. Con otro token, 404.
 import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
-import { SURVEY_KEY, SURVEY_PATH_PREFIX } from '@/utils/survey'
+import { SURVEY_KEY, SURVEY_PATH_PREFIX, TEACHER_SURVEY_KEY } from '@/utils/survey'
 import SurveyForm from '@/components/survey/SurveyForm'
+import TeacherSurveyForm from '@/components/survey/TeacherSurveyForm'
 import { FaCheckCircle, FaLock } from 'react-icons/fa'
 
 export const dynamic = 'force-dynamic'
@@ -34,7 +35,12 @@ export default async function SurveyPage({ params }: { params: Promise<{ token: 
     redirect(`/login?next=${encodeURIComponent(SURVEY_PATH_PREFIX + token)}`)
   }
 
-  const { data: status, error } = await supabase.rpc('get_survey_status', { p_survey_key: SURVEY_KEY })
+  // Mismo enlace para todos: el profesorado (rol admin) responde su propia encuesta
+  const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single()
+  const isTeacher = profile?.role === 'admin'
+  const surveyKey = isTeacher ? TEACHER_SURVEY_KEY : SURVEY_KEY
+
+  const { data: status, error } = await supabase.rpc('get_survey_status', { p_survey_key: surveyKey })
 
   if (error || !status || status.status === 'not_found') {
     if (error) console.error('Error cargando la encuesta:', error.message)
@@ -63,15 +69,29 @@ export default async function SurveyPage({ params }: { params: Promise<{ token: 
     )
   }
 
-  if (!status.is_student) {
+  if (!status.eligible) {
     return (
       <Shell>
         <FaLock className="text-5xl text-slate-500 mx-auto mb-4" />
-        <h1 className="text-xl font-bold text-white mb-2">Solo para alumnos</h1>
-        <p className="text-slate-400 text-sm">
-          Esta encuesta solo la pueden responder cuentas de alumno. Las cuentas de profesorado no pueden enviarla.
-        </p>
+        <h1 className="text-xl font-bold text-white mb-2">Encuesta no disponible</h1>
+        <p className="text-slate-400 text-sm">Esta encuesta no está disponible para tu tipo de cuenta.</p>
       </Shell>
+    )
+  }
+
+  if (isTeacher) {
+    return (
+      <main className="min-h-screen bg-slate-950 px-4 pt-6 pb-28">
+        <div className="max-w-xl mx-auto">
+          <TeacherSurveyForm
+            surveyKey={surveyKey}
+            title={status.title}
+            consentText={status.consent_text}
+            consentVersion={status.consent_text_version}
+            refusedBefore={status.refused_before}
+          />
+        </div>
+      </main>
     )
   }
 

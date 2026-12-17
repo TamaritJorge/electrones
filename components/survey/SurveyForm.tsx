@@ -14,7 +14,7 @@ import {
 } from '@/utils/survey'
 import { FaBolt, FaCheckCircle, FaChevronLeft, FaChevronRight, FaClipboardList } from 'react-icons/fa'
 
-type Answers = Record<string, number | string>
+export type Answers = Record<string, number | string>
 
 interface Props {
   surveyKey: string
@@ -27,7 +27,7 @@ interface Props {
 
 const STEPS = ['Consentimiento', 'Usabilidad', 'Motivación', 'Mecánicas', 'Opinión', 'Contexto'] as const
 
-function detectDevice() {
+export function detectDevice() {
   const ua = navigator.userAgent
   if (/tablet|ipad|playbook|silk/i.test(ua)) return 'tablet'
   if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated/i.test(ua)) return 'mobile'
@@ -322,11 +322,11 @@ export default function SurveyForm({ surveyKey, title, consentText, consentVersi
 
 // --- Subcomponentes ---
 
-function Card({ children, className = '' }: { children: React.ReactNode, className?: string }) {
+export function Card({ children, className = '' }: { children: React.ReactNode, className?: string }) {
   return <div className={`bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 ${className}`}>{children}</div>
 }
 
-function Checkbox({ checked, onChange, disabled, children }: {
+export function Checkbox({ checked, onChange, disabled, children }: {
   checked: boolean, onChange: (v: boolean) => void, disabled?: boolean, children: React.ReactNode
 }) {
   return (
@@ -343,7 +343,7 @@ function Checkbox({ checked, onChange, disabled, children }: {
   )
 }
 
-function LikertBlock({ intro, items, answers, onChange, labels, showMissing, allowNotUsed }: {
+export function LikertBlock({ intro, items, answers, onChange, labels, showMissing, allowNotUsed }: {
   intro: string, items: LikertItem[], answers: Answers, onChange: (k: string, v: number | string) => void,
   labels: { low: string, high: string }, showMissing: boolean, allowNotUsed?: boolean
 }) {
@@ -395,7 +395,7 @@ function LikertBlock({ intro, items, answers, onChange, labels, showMissing, all
   )
 }
 
-function Choices({ options, value, onChange }: { options: { value: string, label: string }[], value?: string, onChange: (v: string) => void }) {
+export function Choices({ options, value, onChange }: { options: { value: string, label: string }[], value?: string, onChange: (v: string) => void }) {
   return (
     <div className="flex flex-col gap-1.5">
       {options.map(o => (
