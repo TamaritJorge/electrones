@@ -2,6 +2,7 @@
 'use client'
 
 import { createClient } from '@/utils/supabase/client'
+import { isSafeSurveyRedirect, POST_LOGIN_COOKIE } from '@/utils/survey'
 import { useState } from 'react'
 import Link from 'next/link'
 import { FcGoogle } from 'react-icons/fc'
@@ -16,6 +17,14 @@ export default function LoginPage() {
   const handleLogin = async () => {
     setLoading(true)
     setErrorMessage(null)
+
+    // Si venimos de la encuesta (/login?next=/encuesta/...), recordamos a dónde volver.
+    // Se guarda en una cookie de corta duración que lee /auth/callback.
+    const nextPath = new URLSearchParams(window.location.search).get('next')
+    if (isSafeSurveyRedirect(nextPath)) {
+      document.cookie = `${POST_LOGIN_COOKIE}=${encodeURIComponent(nextPath)}; Path=/; Max-Age=600; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
+    }
+
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',

@@ -6,6 +6,7 @@ import KpiGrid from '@/components/admin/stats/KpiGrid'
 import CrowdfundingStats from '@/components/admin/stats/CrowdfundingStats'
 import MetricsCharts from '@/components/admin/stats/MetricsCharts'
 import EconomyCharts from '@/components/admin/stats/EconomyCharts'
+import SurveyStats from '@/components/admin/stats/SurveyStats'
 
 export const dynamic = 'force-dynamic'
 
@@ -45,6 +46,11 @@ export default async function AdminStatsPage() {
 
         {/* 1. COMPONENTE DE KPIs */}
         <KpiGrid />
+
+        {/* ENCUESTA DE FIN DE CURSO: recuento y exportación (sin enlace a la encuesta) */}
+        <div className="mt-8">
+          <SurveyStats />
+        </div>
 
         {/* 2. ZONA CROWDFUNDINGS (Ocupa todo el ancho ahora) */}
         <div className="mt-8">

@@ -22,8 +22,11 @@ export default function RouteTracker() {
       else if (/Mobile|Android|iP(hone|od)|IEMobile|BlackBerry|Kindle|Silk-Accelerated/i.test(ua)) device = 'Mobile'
 
       // 3. Llamamos a la RPC que creamos en la base de datos
+      // La encuesta vive en /encuesta/<token>: no guardamos el token en las métricas
+      const trackedPath = pathname.startsWith('/encuesta/') ? '/encuesta' : pathname
+
       const { error } = await supabase.rpc('increment_page_visit', {
-        p_path: pathname,
+        p_path: trackedPath,
         p_device: device
       })
 

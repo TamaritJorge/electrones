@@ -14,6 +14,20 @@ const withPWA = withPWAInit({
 const nextConfig: NextConfig = {
   // Aquí no añadimos nada de Turbo para evitar errores de TypeScript
   reactStrictMode: true,
+
+  // La encuesta es una ruta oculta: que no la indexe nadie y que el token no se filtre por el Referer
+  async headers() {
+    return [
+      {
+        source: '/encuesta/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
+    ]
+  },
 };
 
 export default withPWA(nextConfig);
